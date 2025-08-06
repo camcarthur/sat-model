@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="shortcut icon" href="icon/icon.png">
+  <meta charset="UTF-8">
+  <title>SatSim</title>
+  <style>
+    body {
+      margin: 0; 
+      padding: 0;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+    #controlsContainer {
+      position: absolute;
+      top: 10px; left: 10px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px;
+      border-radius: 6px;
+    }
+    .slider-group {
+      margin-bottom: 0.5em;
+    }
+    label {
+      display: inline-block;
+      width: 4em;
+    }
+    #myCanvas {
+      display: block;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 0.3em;
+    }
+    details p {
+      margin: 0.5em 0 0.5em 1em;
+    }
+  </style>
+</head>
+<body>
+  <div id="controlsContainer">
+    <!-- LEO slider -->
+    <div class="slider-group">
+      <label>LEO:</label>
+      <input type="range" id="leoSlider" min="0" max="5000" step="1" value="300">
+      <span id="leoCountLabel">300</span>
+    </div>
+    <!-- MEO slider -->
+    <div class="slider-group">
+      <label>MEO:</label>
+      <input type="range" id="meoSlider" min="0" max="1000" step="1" value="200">
+      <span id="meoCountLabel">200</span>
+    </div>
+    <!-- GEO slider -->
+    <div class="slider-group">
+      <label>GEO:</label>
+      <input type="range" id="geoSlider" min="0" max="1000" step="1" value="1">
+      <span id="geoCountLabel">1</span>
+    </div>
+
+    <!-- Satellite size slider -->
+    <div class="slider-group">
+      <label>Size:</label>
+      <input type="range" id="sizeSlider" min="0.05" max="5" step="0.01" value="1">
+      <span id="sizeLabel">1</span>
+    </div>
+    
+
+    <!-- facts -->
+    <details>
+      <summary>Simulation details</summary>
+      <p>
+        <strong>Earth tilt:</strong> ~23.5°<br>
+        <strong>Daily rotation:</strong> Once per 600 frames<br>
+        <strong>LEO altitude range:</strong> ~200 to 2000 km<br>
+        <strong>MEO altitude range:</strong> ~2000 to 35786 km<br>
+        <strong>GEO orbit:</strong> radius ~6.6
+      </p>
+    </details>
+  </div>
+
+  <canvas id="myCanvas"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
